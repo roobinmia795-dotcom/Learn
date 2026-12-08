@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A192F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Learn English With Shahidul</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #071324;
+      --bg-main: #0A192F;
+      --bg-card: #112240;
+      --bg-card-2: #172A4E;
+      --border: rgba(244, 196, 48, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.09);
+      --gold: #F4C430;
+      --gold-bright: #FFD859;
+      --gold-dim: rgba(244, 196, 48, 0.14);
+      --text: #F4F7FC;
+      --text-muted: #A9BCD6;
+      --success: #22C55E;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --danger: #F87171;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-deep);
+      color: var(--text);
+      font-family: 'Hind Siliguri', 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0A192F 0%, #071324 100%);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Top App Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 25, 47, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #16325C, #0A192F);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--gold);
+      flex-shrink: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .records-btn {
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .records-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Main Content */
+    .content {
+      flex: 1;
+      padding: 16px 16px 96px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeUp 0.24s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Card */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(244, 196, 48, 0.16), transparent 60%),
+                  linear-gradient(145deg, #13294B 0%, #0D1F3C 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold);
+      color: #071324;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(244, 196, 48, 0.35);
+    }
+
+    .hero-heading {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.32;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .call-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      text-decoration: none;
+      background: linear-gradient(135deg, #F4C430 0%, #E5A910 100%);
+      color: #071324;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(244, 196, 48, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .call-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Quick Action Grid */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .quick-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 15px 13px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .quick-card:active {
+      transform: scale(0.97);
+      border-color: var(--gold);
+    }
+
+    .quick-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--gold-dim);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .quick-card h3 {
+      margin: 0 0 3px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .quick-card span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Section Title */
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 0 12px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .section-title span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Branch Cards */
+    .branch-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .branch-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-dim);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .branch-card h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .branch-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Class Pills */
+    .info-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    .info-strip h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--gold-bright);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill {
+      background: #0D1E38;
+      border: 1px solid var(--border-soft);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Forms */
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-header {
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 12px;
+    }
+
+    .form-header h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      color: var(--gold-bright);
+    }
+
+    .form-header p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #E6EFFC;
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--gold);
+      margin-left: 3px;
+    }
+
+    .input, .select {
+      width: 100%;
+      background: #0A192F;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 12px 13px;
+      outline: none;
+      transition: border-color 0.18s;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--gold);
+    }
+
+    .input::placeholder {
+      color: #6B82A3;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Radio & Checkbox Chips */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .chip-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .chip-label {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #0A192F;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 11px;
+      padding: 9px 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .chip-label input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .chip-label.checked {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #F4C430 0%, #E0A80D 100%);
+      color: #071324;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 8px 20px rgba(244, 196, 48, 0.25);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .error-msg {
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #FCA5A5;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    /* Success Box */
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      border: 2px solid var(--success);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .success-box h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #FFFFFF;
+    }
+
+    .success-box p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .summary-box {
+      background: #0A192F;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .secondary-btn {
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(10, 25, 47, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .nav-btn .ico {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .nav-btn .lbl {
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .nav-btn.active {
+      color: var(--gold-bright);
+      background: var(--gold-dim);
+    }
+
+    /* Records Modal Drawer */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 18, 0.78);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      background: #0D1F3C;
+      border-top: 2px solid var(--gold);
+      border-radius: 22px 22px 0 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .drawer-head h3 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--gold-bright);
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tab-pill {
+      background: #0A192F;
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .tab-pill.active {
+      background: var(--gold);
+      color: #071324;
+      border-color: var(--gold);
+    }
+
+    .drawer-body {
+      overflow-y: auto;
+      flex: 1;
+      padding-right: 2px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: #0A192F;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-box small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 11.5px;
+    }
+
+    .stat-box strong {
+      font-size: 17px;
+      color: var(--gold-bright);
+    }
+
+    .record-item {
+      background: #0A192F;
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .record-item strong {
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .empty-note {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 28px 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">LES</div>
+        <div class="brand-text">
+          <h1>Learn English With Shahidul</h1>
+          <p>Class 6 – 12 • Faridpur</p>
+        </div>
+      </div>
+      <button class="records-btn" id="openRecordsBtn" type="button">📋 রেকর্ড</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- PAGE 1: HOME -->
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="badge">✨ ভর্তি ফ্রি, আসন সীমিত</div>
+          <h2 class="hero-heading">শিখি আত্মবিশ্বাসে, এগিয়ে যাই ইংরেজিতে</h2>
+          <p class="hero-sub">
+            ৬ষ্ঠ থেকে দ্বাদশ শ্রেণির শিক্ষার্থীদের জন্য ফরিদপুরের বিশ্বস্ত ইংরেজি কোচিং সেন্টার।
+            <br />Trusted English Coaching in Faridpur for Classes 6 to 12.
+          </p>
+          <a class="call-btn" href="tel:01771794499">
+            <span>📞</span>
+            <span>কল করুন / Call 01771794499</span>
+          </a>
+        </div>
+
+        <div class="quick-grid">
+          <button class="quick-card" type="button" onclick="switchPage('admission')">
+            <div class="quick-icon">📝</div>
+            <h3>ভর্তি ফর্ম</h3>
+            <span>Admission Form</span>
+          </button>
+          <button class="quick-card" type="button" onclick="switchPage('fee')">
+            <div class="quick-icon">💳</div>
+            <h3>মাসিক বেতন</h3>
+            <span>Fee Payment</span>
+          </button>
+        </div>
+
+        <div class="section-title">
+          <h2>আমাদের শাখাসমূহ / Our Branches</h2>
+          <span>Faridpur</span>
+        </div>
+
+        <div class="branch-card">
+          <span class="branch-tag">প্রধান শাখা • Main Branch</span>
+          <h3>কাঠপট্টির মোড়, ফরিদপুর সদর, ফরিদপুর</h3>
+          <p>প্রধান শাখা: কাঠপট্টির মোড়, ফরিদপুর সদর, ফরিদপুর</p>
+        </div>
+
+        <div class="branch-card">
+          <span class="branch-tag">২য় শাখা • 2nd Branch</span>
+          <h3>ধুলদী বাজার, ধুলদী, ফরিদপুর</h3>
+          <p>২য় শাখা: ধুলদী বাজার, ধুলদী, ফরিদপুর</p>
+        </div>
+
+        <div class="info-strip">
+          <h4>চলমান ব্যাচসমূহ / Available Classes</h4>
+          <div class="pills">
+            <span class="pill">Class 6</span>
+            <span class="pill">Class 7</span>
+            <span class="pill">Class 8</span>
+            <span class="pill">Class 9</span>
+            <span class="pill">Class 10 (SSC)</span>
+            <span class="pill">Class 11</span>
+            <span class="pill">Class 12 (HSC)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: ADMISSION -->
+      <section class="page" id="page-admission">
+        <div class="form-card">
+          <div class="form-header">
+            <h2>ভর্তি ফর্ম / Admission</h2>
+            <p>ভর্তি ফ্রি, আসন সীমিত — নিচের তথ্যগুলো সঠিকভাবে পূরণ করুন।</p>
+          </div>
+
+          <div class="error-msg" id="admError"></div>
+
+          <form id="admissionForm" novalidate>
+            <div class="field">
+              <label for="admName">শিক্ষার্থীর নাম / Student's Name <span class="req">*</span></label>
+              <input class="input" id="admName" type="text" placeholder="যেমন: মো: রাফি ইসলাম / Md. Rafi Islam" required />
+            </div>
+
+            <div class="field">
+              <label for="admClass">শ্রেণি / Desired Class <span class="req">*</span></label>
+              <select class="select" id="admClass" required>
+                <option value="">-- শ্রেণি নির্বাচন করুন / Select Class --</option>
+                <option value="Class 6">Class 6 (৬ষ্ঠ শ্রেণি)</option>
+                <option value="Class 7">Class 7 (৭ম শ্রেণি)</option>
+                <option value="Class 8">Class 8 (৮ম শ্রেণি)</option>
+                <option value="Class 9">Class 9 (৯ম শ্রেণি)</option>
+                <option value="Class 10">Class 10 (১০ম শ্রেণি / SSC)</option>
+                <option value="Class 11">Class 11 (১১শ শ্রেণি / HSC 1st Year)</option>
+                <option value="Class 12">Class 12 (১২শ শ্রেণি / HSC 2nd Year)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="admSchool">স্কুলের নাম / School or College Name <span class="req">*</span></label>
+              <input class="input" id="admSchool" type="text" placeholder="স্কুল বা কলেজের নাম লিখুন" required />
+            </div>
+
+            <div class="field">
+              <label for="admMobile">মোবাইল নম্বর / Mobile Number <span class="req">*</span></label>
+              <input class="input" id="admMobile" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" required />
+            </div>
+
+            <div class="field">
+              <label for="admBranch">শাখা / Branch <span class="req">*</span></label>
+              <select class="select" id="admBranch" required>
+                <option value="">-- শাখা নির্বাচন করুন / Select Branch --</option>
+                <option value="প্রধান শাখা: কাঠপট্টির মোড়">প্রধান শাখা: কাঠপট্টির মোড়</option>
+                <option value="২য় শাখা: ধুলদী বাজার">২য় শাখা: ধুলদী বাজার</option>
+              </select>
+            </div>
+
+            <button class="submit-btn" type="submit">আবেদন জমা দিন / Submit Admission</button>
+          </form>
+
+          <div class="success-box" id="admSuccess">
+            <div class="success-icon">✓</div>
+            <h3>ধন্যবাদ! আপনার ভর্তি আবেদন গৃহীত হয়েছে।</h3>
+            <p>Thank you! Your admission form has been submitted successfully. We will contact you shortly.</p>
+            <div class="summary-box" id="admSummary"></div>
+            <button class="secondary-btn" type="button" onclick="resetAdmissionForm()">নতুন আবেদন করুন / New Admission</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: FEE PAYMENT -->
+      <section class="page" id="page-fee">
+        <div class="form-card">
+          <div class="form-header">
+            <h2>মাসিক বেতন / Fee Payment</h2>
+            <p>শিক্ষার্থী, অভিভাবক অথবা শিক্ষক পেমেন্টের তথ্য সংরক্ষণ করতে পারবেন।</p>
+          </div>
+
+          <div class="error-msg" id="feeError"></div>
+
+          <form id="feeForm" novalidate>
+            <div class="field">
+              <label for="feeName">শিক্ষার্থীর নাম / Student's Name <span class="req">*</span></label>
+              <input class="input" id="feeName" type="text" placeholder="শিক্ষার্থীর পুরো নাম লিখুন" required />
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="feeClass">শ্রেণি / Class <span class="req">*</span></label>
+                <select class="select" id="feeClass" required>
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="Class 6">Class 6</option>
+                  <option value="Class 7">Class 7</option>
+                  <option value="Class 8">Class 8</option>
+                  <option value="Class 9">Class 9</option>
+                  <option value="Class 10">Class 10</option>
+                  <option value="Class 11">Class 11</option>
+                  <option value="Class 12">Class 12</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="feeMobile">মোবাইল নম্বর / Mobile <span class="req">*</span></label>
+                <input class="input" id="feeMobile" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="feeBranch">শাখা / Branch <span class="req">*</span></label>
+              <select class="select" id="feeBranch" required>
+                <option value="">-- শাখা নির্বাচন করুন / Select Branch --</option>
+                <option value="প্রধান শাখা: কাঠপট্টির মোড়">প্রধান শাখা: কাঠপট্টির মোড়</option>
+                <option value="২য় শাখা: ধুলদী বাজার">২য় শাখা: ধুলদী বাজার</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>যে মাসের বেতন / Months Paid <span class="req">*</span></label>
+              <div class="chip-grid" id="monthsGrid"></div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="feeYear">বছর / Year <span class="req">*</span></label>
+                <select class="select" id="feeYear" required>
+                  <option value="2026">2026</option>
+                  <option value="2027">2027</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="feeAmount">টাকার পরিমাণ (BDT) <span class="req">*</span></label>
+                <input class="input" id="feeAmount" type="number" min="1" inputmode="numeric" placeholder="যেমন: 1000" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>পেমেন্ট মাধ্যম / Payment Method <span class="req">*</span></label>
+              <div class="chip-grid-2" id="methodGrid"></div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="feeTrx">Transaction ID (ঐচ্ছিক / Optional)</label>
+                <input class="input" id="feeTrx" type="text" placeholder="e.g. BKS8X92..." />
+              </div>
+              <div class="field">
+                <label for="feeDate">তারিখ / Payment Date <span class="req">*</span></label>
+                <input class="input" id="feeDate" type="date" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>তথ্য পূরণকারী / Filled By <span class="req">*</span></label>
+              <div class="chip-grid-2" id="filledByGrid"></div>
+            </div>
+
+            <button class="submit-btn" type="submit">পেমেন্ট সংরক্ষণ করুন / Save Payment</button>
+          </form>
+
+          <div class="success-box" id="feeSuccess">
+            <div class="success-icon">✓</div>
+            <h3>ধন্যবাদ! আপনার পেমেন্টের তথ্য সংরক্ষিত হয়েছে।</h3>
+            <p>Thank you! Your fee payment record has been saved.</p>
+            <div class="summary-box" id="feeSummary"></div>
+            <button class="secondary-btn" type="button" onclick="resetFeeForm()">আরেকটি পেমেন্ট যুক্ত করুন / Record Another</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button class="nav-btn active" id="nav-home" type="button" onclick="switchPage('home')">
+        <span class="ico">🏠</span>
+        <span class="lbl">হোম / Home</span>
+      </button>
+      <button class="nav-btn" id="nav-admission" type="button" onclick="switchPage('admission')">
+        <span class="ico">📝</span>
+        <span class="lbl">ভর্তি / Admission</span>
+      </button>
+      <button class="nav-btn" id="nav-fee" type="button" onclick="switchPage('fee')">
+        <span class="ico">💳</span>
+        <span class="lbl">বেতন / Fees</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Teacher Records & Cloud Sync Modal -->
+  <div class="modal-overlay" id="recordsModal">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>📋 সংরক্ষিত রেকর্ড / Records</h3>
+        <button class="close-btn" id="closeRecordsBtn" type="button">×</button>
+      </div>
+      <div class="tabs-bar">
+        <button class="tab-pill active" id="tabAdm" type="button" onclick="setRecordTab('adm')">ভর্তি (<span id="admCount">0</span>)</button>
+        <button class="tab-pill" id="tabFee" type="button" onclick="setRecordTab('fee')">বেতন (<span id="feeCount">0</span>)</button>
+        <button class="tab-pill" id="tabSync" type="button" onclick="setRecordTab('sync')">☁️ Sheet Sync</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_ADM = 'lews_admissions_v1';
+    const STORAGE_FEE = 'lews_fees_v1';
+    const STORAGE_URL = 'lews_sheet_url_v1';
+
+    const MONTHS = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    const METHODS = ['Cash', 'bKash', 'Nagad', 'Rocket'];
+    const FILLED_BY = ['Student/Guardian', 'Teacher'];
+
+    let activeRecordTab = 'adm';
+
+    function getList(key) {
+      try { return JSON.parse(localStorage.getItem(key) || '[]'); }
+      catch (e) { return []; }
+    }
+
+    function saveList(key, arr) {
+      localStorage.setItem(key, JSON.stringify(arr));
+    }
+
+    function switchPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.getElementById('nav-' + pageId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Build month checkboxes
+    function initChips() {
+      const mGrid = document.getElementById('monthsGrid');
+      mGrid.innerHTML = '';
+      MONTHS.forEach(m => {
+        const lbl = document.createElement('label');
+        lbl.className = 'chip-label';
+        lbl.innerHTML = `<input type="checkbox" name="months" value="${m}" /><span>${m.slice(0, 3)}</span>`;
+        const inp = lbl.querySelector('input');
+        inp.addEventListener('change', () => lbl.classList.toggle('checked', inp.checked));
+        mGrid.appendChild(lbl);
+      });
+
+      const methodGrid = document.getElementById('methodGrid');
+      methodGrid.innerHTML = '';
+      METHODS.forEach((m, idx) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'chip-label' + (idx === 0 ? ' checked' : '');
+        lbl.innerHTML = `<input type="radio" name="payMethod" value="${m}" ${idx === 0 ? 'checked' : ''} /><span>${m}</span>`;
+        const inp = lbl.querySelector('input');
+        inp.addEventListener('change', () => {
+          methodGrid.querySelectorAll('.chip-label').forEach(c => c.classList.remove('checked'));
+          lbl.classList.add('checked');
+        });
+        methodGrid.appendChild(lbl);
+      });
+
+      const fbGrid = document.getElementById('filledByGrid');
+      fbGrid.innerHTML = '';
+      FILLED_BY.forEach((f, idx) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'chip-label' + (idx === 0 ? ' checked' : '');
+        const bn = f === 'Teacher' ? 'শিক্ষক / Teacher' : 'শিক্ষার্থী / Student';
+        lbl.innerHTML = `<input type="radio" name="filledBy" value="${f}" ${idx === 0 ? 'checked' : ''} /><span>${bn}</span>`;
+        const inp = lbl.querySelector('input');
+        inp.addEventListener('change', () => {
+          fbGrid.querySelectorAll('.chip-label').forEach(c => c.classList.remove('checked'));
+          lbl.classList.add('checked');
+        });
+        fbGrid.appendChild(lbl);
+      });
+
+      // Default payment date = today
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      document.getElementById('feeDate').value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    async function syncToSheet(payload) {
+      const url = (localStorage.getItem(STORAGE_URL) || '').trim();
+      if (!url) return;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        console.warn('Cloud sync skipped:', e);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    // Admission Submit
+    document.getElementById('admissionForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const errBox = document.getElementById('admError');
+      const name = document.getElementById('admName').value.trim();
+      const cls = document.getElementById('admClass').value;
+      const school = document.getElementById('admSchool').value.trim();
+      const mobile = document.getElementById('admMobile').value.trim();
+      const branch = document.getElementById('admBranch').value;
+
+      if (!name || !cls || !school || !mobile || !branch) {
+        errBox.textContent = 'দয়া করে সকল আবশ্যিক (*) তথ্য পূরণ করুন। / Please fill in all required fields.';
+        errBox.style.display = 'block';
+        return;
+      }
+      errBox.style.display = 'none';
+
+      const record = {
+        type: 'admission',
+        id: 'ADM-' + Date.now(),
+        name, studentClass: cls, school, mobile, branch,
+        submittedAt: new Date().toLocaleString()
+      };
+
+      const list = getList(STORAGE_ADM);
+      list.unshift(record);
+      saveList(STORAGE_ADM, list);
+      syncToSheet(record);
+
+      document.getElementById('admSummary').innerHTML = `
+        <strong>নাম:</strong> ${escapeHtml(name)}<br/>
+        <strong>শ্রেণি:</strong> ${escapeHtml(cls)}<br/>
+        <strong>স্কুল:</strong> ${escapeHtml(school)}<br/>
+        <strong>মোবাইল:</strong> ${escapeHtml(mobile)}<br/>
+        <strong>শাখা:</strong> ${escapeHtml(branch)}
+      `;
+      document.getElementById('admissionForm').style.display = 'none';
+      document.getElementById('admSuccess').style.display = 'block';
+    });
+
+    function resetAdmissionForm() {
+      document.getElementById('admissionForm').reset();
+      document.getElementById('admissionForm').style.display = 'block';
+      document.getElementById('admSuccess').style.display = 'none';
+    }
+
+    // Fee Submit
+    document.getElementById('feeForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const errBox = document.getElementById('feeError');
+      const name = document.getElementById('feeName').value.trim();
+      const cls = document.getElementById('feeClass').value;
+      const mobile = document.getElementById('feeMobile').value.trim();
+      const branch = document.getElementById('feeBranch').value;
+      const months = Array.from(document.querySelectorAll('input[name="months"]:checked')).map(c => c.value);
+      const year = document.getElementById('feeYear').value;
+      const amount = document.getElementById('feeAmount').value.trim();
+      const methodEl = document.querySelector('input[name="payMethod"]:checked');
+      const method = methodEl ? methodEl.value : '';
+      const trxId = document.getElementById('feeTrx').value.trim();
+      const payDate = document.getElementById('feeDate').value;
+      const filledEl = document.querySelector('input[name="filledBy"]:checked');
+      const filledBy = filledEl ? filledEl.value : '';
+
+      if (!name || !cls || !mobile || !branch || months.length === 0 || !year || !amount || Number(amount) <= 0 || !method || !payDate || !filledBy) {
+        errBox.textContent = 'দয়া করে সকল আবশ্যিক (*) তথ্য ও অন্তত একটি মাস নির্বাচন করুন। / Please fill all required fields and choose at least one month.';
+        errBox.style.display = 'block';
+        return;
+      }
+      errBox.style.display = 'none';
+
+      const record = {
+        type: 'fee',
+        id: 'FEE-' + Date.now(),
+        name, studentClass: cls, mobile, branch,
+        months: months.join(', '),
+        year, amount: Number(amount), method,
+        trxId: trxId || '-',
+        payDate, filledBy,
+        submittedAt: new Date().toLocaleString()
+      };
+
+      const list = getList(STORAGE_FEE);
+      list.unshift(record);
+      saveList(STORAGE_FEE, list);
+      syncToSheet(record);
+
+      document.getElementById('feeSummary').innerHTML = `
+        <strong>নাম:</strong> ${escapeHtml(name)} (${escapeHtml(cls)})<br/>
+        <strong>শাখা:</strong> ${escapeHtml(branch)}<br/>
+        <strong>মাস:</strong> ${escapeHtml(record.months)} (${escapeHtml(year)})<br/>
+        <strong>পরিমাণ:</strong> ৳${record.amount} (${escapeHtml(method)})<br/>
+        <strong>TrxID:</strong> ${escapeHtml(record.trxId)} • <strong>তারিখ:</strong> ${escapeHtml(payDate)}<br/>
+        <strong>পূরণকারী:</strong> ${escapeHtml(filledBy)}
+      `;
+      document.getElementById('feeForm').style.display = 'none';
+      document.getElementById('feeSuccess').style.display = 'block';
+    });
+
+    function resetFeeForm() {
+      document.getElementById('feeForm').reset();
+      initChips();
+      document.getElementById('feeForm').style.display = 'block';
+      document.getElementById('feeSuccess').style.display = 'none';
+    }
+
+    // Records Modal
+    function openRecords() {
+      document.getElementById('recordsModal').classList.add('open');
+      renderRecords();
+    }
+
+    function closeRecords() {
+      document.getElementById('recordsModal').classList.remove('open');
+    }
+
+    function setRecordTab(tab) {
+      activeRecordTab = tab;
+      document.getElementById('tabAdm').classList.toggle('active', tab === 'adm');
+      document.getElementById('tabFee').classList.toggle('active', tab === 'fee');
+      document.getElementById('tabSync').classList.toggle('active', tab === 'sync');
+      renderRecords();
+    }
+
+    function renderRecords() {
+      const adms = getList(STORAGE_ADM);
+      const fees = getList(STORAGE_FEE);
+      document.getElementById('admCount').textContent = adms.length;
+      document.getElementById('feeCount').textContent = fees.length;
+      const body = document.getElementById('drawerBody');
+
+      if (activeRecordTab === 'adm') {
+        if (adms.length === 0) {
+          body.innerHTML = '<div class="empty-note">এখনো কোনো ভর্তির তথ্য সংরক্ষিত হয়নি।</div>';
+          return;
+        }
+        body.innerHTML = adms.map(a => `
+          <div class="record-item">
+            <strong>${escapeHtml(a.name)}</strong> (${escapeHtml(a.studentClass)})<br/>
+            স্কুল: ${escapeHtml(a.school)}<br/>
+            মোবাইল: <a href="tel:${escapeHtml(a.mobile)}" style="color:#F4C430;text-decoration:none;">${escapeHtml(a.mobile)}</a><br/>
+            শাখা: ${escapeHtml(a.branch)}<br/>
+            <span style="font-size:11px;color:#8BA3C7;">${escapeHtml(a.submittedAt)}</span>
+          </div>
+        `).join('');
+      } else if (activeRecordTab === 'fee') {
+        const total = fees.reduce((s, f) => s + (Number(f.amount) || 0), 0);
+        let html = `
+          <div class="stat-row">
+            <div class="stat-box"><small>মোট পেমেন্ট / Records</small><strong>${fees.length}</strong></div>
+            <div class="stat-box"><small>মোট আদায় / Total BDT</small><strong>৳${total.toLocaleString()}</strong></div>
+          </div>
+        `;
+        if (fees.length === 0) {
+          html += '<div class="empty-note">এখনো কোনো বেতনের তথ্য সংরক্ষিত হয়নি।</div>';
+        } else {
+          html += fees.map(f => `
+            <div class="record-item">
+              <strong>${escapeHtml(f.name)}</strong> (${escapeHtml(f.studentClass)}) — <span style="color:#F4C430;font-weight:700;">৳${f.amount}</span><br/>
+              মাস: ${escapeHtml(f.months)} (${escapeHtml(f.year)})<br/>
+              মাধ্যম: ${escapeHtml(f.method)} | TrxID: ${escapeHtml(f.trxId)}<br/>
+              শাখা: ${escapeHtml(f.branch)} | তারিখ: ${escapeHtml(f.payDate)}<br/>
+              <span style="font-size:11px;color:#8BA3C7;">Filled by: ${escapeHtml(f.filledBy)} • ${escapeHtml(f.mobile)}</span>
+            </div>
+          `).join('');
+        }
+        body.innerHTML = html;
+      } else {
+        const currentUrl = localStorage.getItem(STORAGE_URL) || '';
+        body.innerHTML = `
+          <div class="record-item">
+            <strong>Google Sheets Cloud Sync (ঐচ্ছিক)</strong><br/>
+            সকল শিক্ষার্থীর ভর্তি ও বেতনের তথ্য সরাসরি আপনার Google Sheet-এ পেতে Apps Script Web App URL নিচে পেস্ট করে সেভ করুন।
+          </div>
+          <div class="field">
+            <label for="sheetUrlInput">Google Apps Script Web App URL</label>
+            <input class="input" id="sheetUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" value="${escapeHtml(currentUrl)}" />
+          </div>
+          <button class="submit-btn" type="button" onclick="saveSheetUrl()">লিংক সেভ করুন / Save Sync URL</button>
+          <p id="syncSavedMsg" style="color:#22C55E;font-size:13px;text-align:center;margin-top:8px;display:none;">✓ Sync URL সংরক্ষিত হয়েছে!</p>
+        `;
+      }
+    }
+
+    function saveSheetUrl() {
+      const val = document.getElementById('sheetUrlInput').value.trim();
+      localStorage.setItem(STORAGE_URL, val);
+      const msg = document.getElementById('syncSavedMsg');
+      if (msg) msg.style.display = 'block';
+    }
+
+    document.getElementById('openRecordsBtn').addEventListener('click', openRecords);
+    document.getElementById('closeRecordsBtn').addEventListener('click', closeRecords);
+    document.getElementById('recordsModal').addEventListener('click', function (e) {
+      if (e.target === this) closeRecords();
+    });
+
+    initChips();
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
